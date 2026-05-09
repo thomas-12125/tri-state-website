@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tri State Turf and Landscaping LLC</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-dark: #1a4731;
+    --green-mid: #2d6a4f;
+    --green-light: #52b788;
+    --gold: #c9a84c;
+    --white: #ffffff;
+    --gray-light: #f5f7f5;
+    --gray-text: #555;
+    --shadow: 0 4px 24px rgba(0,0,0,0.12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Open Sans', sans-serif; color: #333; background: #fff; }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    background: rgba(26,71,49,0.97);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 2.5rem; height: 70px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+  .nav-brand {
+    display: flex; flex-direction: column; line-height: 1.2;
+    cursor: pointer;
+  }
+  .nav-brand .brand-name {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800; font-size: 1.1rem;
+    color: #fff; letter-spacing: 1px; text-transform: uppercase;
+  }
+  .nav-brand .brand-sub {
+    font-size: 0.65rem; color: var(--gold);
+    text-transform: uppercase; letter-spacing: 2px;
+  }
+  .nav-links { display: flex; gap: 0; list-style: none; }
+  .nav-links li a {
+    display: block; padding: 0.5rem 0.85rem;
+    color: rgba(255,255,255,0.85); text-decoration: none;
+    font-family: 'Montserrat', sans-serif; font-size: 0.75rem;
+    font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .nav-links li a:hover, .nav-links li a.active { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: #1a4731 !important;
+    border-radius: 4px; padding: 0.5rem 1.1rem !important;
+  }
+  .nav-cta:hover { background: #e0bb5a; color: #1a4731 !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { width: 26px; height: 2px; background: white; border-radius: 2px; }
+
+  /* ─── PAGES ─── */
+  .page { display: none; padding-top: 70px; }
+  .page.active { display: block; }
+
+  /* ─── HERO ─── */
+  .hero {
+    position: relative; height: calc(100vh - 70px); min-height: 600px;
+    overflow: hidden;
+  }
+  .hero-slide {
+    position: absolute; inset: 0;
+    background-size: cover; background-position: center;
+    opacity: 0; transition: opacity 1.2s ease;
+  }
+  .hero-slide.active { opacity: 1; }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(26,71,49,0.75) 0%, rgba(0,0,0,0.35) 100%);
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    height: 100%; display: flex; flex-direction: column;
+    justify-content: center; align-items: flex-start;
+    padding: 0 6rem;
+    max-width: 800px;
+  }
+  .hero-tag {
+    background: var(--gold); color: #1a4731;
+    font-family: 'Montserrat', sans-serif; font-size: 0.7rem;
+    font-weight: 700; text-transform: uppercase; letter-spacing: 3px;
+    padding: 0.35rem 1rem; border-radius: 20px;
+    margin-bottom: 1.2rem;
+  }
+  .hero-title {
+    font-family: 'Montserrat', sans-serif; font-size: 3.8rem;
+    font-weight: 800; color: white; line-height: 1.1;
+    margin-bottom: 1.2rem; text-shadow: 0 2px 12px rgba(0,0,0,0.3);
+  }
+  .hero-title span { color: var(--gold); }
+  .hero-subtitle {
+    font-size: 1.1rem; color: rgba(255,255,255,0.9);
+    max-width: 540px; line-height: 1.7; margin-bottom: 2rem;
+  }
+  .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: #1a4731;
+    font-family: 'Montserrat', sans-serif; font-weight: 700;
+    font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;
+    padding: 0.9rem 2.2rem; border-radius: 4px; border: none;
+    cursor: pointer; transition: all 0.2s; text-decoration: none;
+  }
+  .btn-primary:hover { background: #e0bb5a; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(201,168,76,0.4); }
+  .btn-outline {
+    background: transparent; color: white;
+    font-family: 'Montserrat', sans-serif; font-weight: 700;
+    font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;
+    padding: 0.9rem 2.2rem; border-radius: 4px; border: 2px solid rgba(255,255,255,0.7);
+    cursor: pointer; transition: all 0.2s; text-decoration: none;
+  }
+  .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.1); }
+  .hero-dots {
+    position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 10px; z-index: 3;
+  }
+  .hero-dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: rgba(255,255,255,0.5); cursor: pointer; transition: all 0.3s;
+  }
+  .hero-dot.active { background: var(--gold); transform: scale(1.3); }
+
+  /* ─── STATS BAR ─── */
+  .stats-bar {
+    background: var(--green-dark);
+    display: flex; justify-content: space-around;
+    padding: 2rem 4rem; flex-wrap: wrap; gap: 1.5rem;
+  }
+  .stat { text-align: center; color: white; }
+  .stat-number {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 2.2rem; font-weight: 800; color: var(--gold);
+  }
+  .stat-label { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.8; }
+
+  /* ─── SECTION COMMON ─── */
+  .section { padding: 5rem 4rem; }
+  .section-alt { background: var(--gray-light); }
+  .section-title {
+    font-family: 'Montserrat', sans-serif; font-size: 2.3rem;
+    font-weight: 800; color: var(--green-dark); margin-bottom: 0.5rem;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--gray-text); margin-bottom: 3rem;
+    max-width: 600px;
+  }
+  .section-tag {
+    font-family: 'Montserrat', sans-serif; font-size: 0.7rem;
+    font-weight: 700; color: var(--gold); text-transform: uppercase;
+    letter-spacing: 3px; margin-bottom: 0.5rem; display: block;
+  }
+  .text-center { text-align: center; }
+  .text-center .section-sub { margin: 0 auto 3rem; }
+
+  /* ─── FEATURES ─── */
+  .features-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+    margin-top: 3rem;
+  }
+  .feature-card {
+    background: white; border-radius: 12px; padding: 2.5rem 2rem;
+    box-shadow: var(--shadow); transition: all 0.3s; position: relative;
+    overflow: hidden; border-top: 4px solid var(--green-light);
+  }
+  .feature-card:hover { transform: translateY(-6px); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+  .feature-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 4px; background: linear-gradient(90deg, var(--green-dark), var(--gold));
+  }
+  .feature-icon {
+    font-size: 2.8rem; margin-bottom: 1.2rem; display: block;
+  }
+  .feature-title {
+    font-family: 'Montserrat', sans-serif; font-size: 1.1rem;
+    font-weight: 700; color: var(--green-dark); margin-bottom: 0.75rem;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .feature-desc { font-size: 0.9rem; color: var(--gray-text); line-height: 1.7; }
+
+  /* ─── PHOTO GALLERY ─── */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 2.5rem;
+  }
+  .gallery-item {
+    aspect-ratio: 1; overflow: hidden; border-radius: 8px;
+    cursor: pointer; position: relative;
+  }
+  .gallery-item:nth-child(5) { grid-column: span 2; aspect-ratio: auto; }
+  .gallery-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.4s ease;
+  }
+  .gallery-item:hover img { transform: scale(1.08); }
+  .gallery-item .overlay {
+    position: absolute; inset: 0;
+    background: rgba(26,71,49,0);
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.3s;
+  }
+  .gallery-item:hover .overlay { background: rgba(26,71,49,0.35); }
+  .gallery-item .overlay span {
+    color: white; font-size: 2rem; opacity: 0; transition: opacity 0.3s;
+  }
+  .gallery-item:hover .overlay span { opacity: 1; }
+
+  /* Lightbox */
+  .lightbox {
+    display: none; position: fixed; inset: 0; z-index: 9999;
+    background: rgba(0,0,0,0.92); align-items: center; justify-content: center;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img {
+    max-width: 90vw; max-height: 90vh;
+    border-radius: 8px; object-fit: contain;
+    box-shadow: 0 8px 60px rgba(0,0,0,0.5);
+  }
+  .lb-close {
+    position: fixed; top: 20px; right: 30px;
+    font-size: 2.5rem; color: white; cursor: pointer;
+    font-weight: 300; line-height: 1;
+  }
+  .lb-prev, .lb-next {
+    position: fixed; top: 50%; transform: translateY(-50%);
+    font-size: 3rem; color: white; cursor: pointer;
+    background: rgba(255,255,255,0.1); border: none;
+    padding: 0.5rem 1rem; border-radius: 4px;
+    transition: background 0.2s;
+  }
+  .lb-prev { left: 20px; }
+  .lb-next { right: 20px; }
+  .lb-prev:hover, .lb-next:hover { background: rgba(255,255,255,0.25); }
+
+  /* ─── TESTIMONIALS ─── */
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 2.5rem;
+  }
+  .review-card {
+    background: white; border-radius: 12px; padding: 2rem;
+    box-shadow: var(--shadow); position: relative;
+  }
+  .review-card::before {
+    content: '"'; font-size: 5rem; color: var(--green-light);
+    opacity: 0.2; position: absolute; top: 0.5rem; left: 1.5rem;
+    font-family: Georgia, serif; line-height: 1;
+  }
+  .stars { color: #f59e0b; font-size: 1.1rem; margin-bottom: 1rem; }
+  .review-text {
+    font-size: 0.9rem; color: #444; line-height: 1.7;
+    margin-bottom: 1.2rem; font-style: italic;
+  }
+  .reviewer {
+    display: flex; align-items: center; gap: 0.75rem;
+    border-top: 1px solid #eee; padding-top: 1rem;
+  }
+  .reviewer-avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    background: var(--green-mid); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 1rem;
+  }
+  .reviewer-name { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.9rem; color: var(--green-dark); }
+  .reviewer-meta { font-size: 0.75rem; color: #999; }
+  .google-badge { font-size: 0.7rem; color: #4285f4; margin-top: 2px; }
+
+  /* ─── SERVICES ─── */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem; margin-top: 2.5rem;
+  }
+  .service-card {
+    background: white; border-radius: 10px;
+    overflow: hidden; box-shadow: var(--shadow);
+    transition: transform 0.3s;
+  }
+  .service-card:hover { transform: translateY(-4px); }
+  .service-img {
+    height: 200px; overflow: hidden;
+  }
+  .service-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .service-card:hover .service-img img { transform: scale(1.07); }
+  .service-body { padding: 1.5rem; }
+  .service-name {
+    font-family: 'Montserrat', sans-serif; font-weight: 700;
+    font-size: 1rem; color: var(--green-dark); margin-bottom: 0.5rem;
+    text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .service-desc { font-size: 0.87rem; color: var(--gray-text); line-height: 1.6; }
+
+  /* ─── OUR STORY ─── */
+  .story-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center;
+  }
+  .story-img-wrap { position: relative; }
+  .story-img {
+    width: 100%; border-radius: 12px; object-fit: cover;
+    height: 480px; box-shadow: var(--shadow);
+  }
+  .story-badge {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--green-dark); color: white;
+    padding: 1.5rem; border-radius: 10px;
+    text-align: center; box-shadow: var(--shadow);
+  }
+  .story-badge .num { font-family: 'Montserrat', sans-serif; font-size: 2.5rem; font-weight: 800; color: var(--gold); }
+  .story-badge .txt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; }
+  .story-content h2 { font-family: 'Montserrat', sans-serif; font-size: 2.3rem; font-weight: 800; color: var(--green-dark); margin-bottom: 1rem; }
+  .story-content p { font-size: 0.95rem; color: var(--gray-text); line-height: 1.8; margin-bottom: 1.2rem; }
+  .story-content ul { list-style: none; margin: 1rem 0 2rem; }
+  .story-content ul li {
+    padding: 0.5rem 0 0.5rem 1.8rem; position: relative;
+    font-size: 0.93rem; color: #444; border-bottom: 1px solid #eee;
+  }
+  .story-content ul li::before {
+    content: '✓'; position: absolute; left: 0;
+    color: var(--green-light); font-weight: 700;
+  }
+  .roc-badge {
+    display: inline-block;
+    background: var(--gray-light); color: var(--green-dark);
+    padding: 0.5rem 1.2rem; border-radius: 20px;
+    font-family: 'Montserrat', sans-serif; font-size: 0.8rem; font-weight: 700;
+    border: 2px solid var(--green-light);
+  }
+
+  /* ─── CONTACT ─── */
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    margin-top: 2.5rem;
+  }
+  .contact-info h3 {
+    font-family: 'Montserrat', sans-serif; font-weight: 700;
+    font-size: 1.3rem; color: var(--green-dark); margin-bottom: 1.5rem;
+  }
+  .contact-item {
+    display: flex; gap: 1rem; margin-bottom: 1.5rem; align-items: flex-start;
+  }
+  .contact-icon {
+    width: 44px; height: 44px; background: var(--green-dark); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem; flex-shrink: 0;
+  }
+  .contact-item h4 {
+    font-family: 'Montserrat', sans-serif; font-size: 0.8rem;
+    font-weight: 700; text-transform: uppercase; color: #999;
+    letter-spacing: 1px; margin-bottom: 0.2rem;
+  }
+  .contact-item p, .contact-item a {
+    font-size: 0.95rem; color: #333; text-decoration: none;
+  }
+  .contact-item a:hover { color: var(--green-mid); }
+  .contact-form { background: var(--gray-light); padding: 2rem; border-radius: 12px; }
+  .contact-form h3 {
+    font-family: 'Montserrat', sans-serif; font-weight: 700;
+    font-size: 1.3rem; color: var(--green-dark); margin-bottom: 1.5rem;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; margin-bottom: 1rem; }
+  .form-group label {
+    font-family: 'Montserrat', sans-serif; font-size: 0.75rem;
+    font-weight: 700; text-transform: uppercase; color: #555; letter-spacing: 0.5px;
+  }
+  .form-group input, .form-group select, .form-group textarea {
+    padding: 0.75rem 1rem; border: 2px solid #ddd; border-radius: 6px;
+    font-family: 'Open Sans', sans-serif; font-size: 0.9rem;
+    transition: border-color 0.2s; background: white;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; border-color: var(--green-light);
+  }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+
+  /* ─── PRODUCTS ─── */
+  .products-hero {
+    height: 320px; background-size: cover; background-position: center;
+    position: relative; display: flex; align-items: center; padding: 0 4rem;
+  }
+  .products-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(26,71,49,0.75);
+  }
+  .products-hero-content { position: relative; z-index: 1; }
+  .products-hero h1 {
+    font-family: 'Montserrat', sans-serif; font-size: 3rem;
+    font-weight: 800; color: white;
+  }
+  .products-hero p { color: rgba(255,255,255,0.85); font-size: 1.1rem; margin-top: 0.5rem; }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 2rem; padding: 4rem; background: var(--gray-light);
+  }
+  .product-card {
+    background: white; border-radius: 12px; overflow: hidden;
+    box-shadow: var(--shadow); transition: transform 0.3s;
+  }
+  .product-card:hover { transform: translateY(-4px); }
+  .product-img { height: 220px; overflow: hidden; }
+  .product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+  .product-card:hover .product-img img { transform: scale(1.07); }
+  .product-body { padding: 1.5rem; }
+  .product-name {
+    font-family: 'Montserrat', sans-serif; font-weight: 700;
+    font-size: 1rem; color: var(--green-dark); margin-bottom: 0.5rem;
+  }
+  .product-desc { font-size: 0.87rem; color: var(--gray-text); line-height: 1.6; margin-bottom: 1rem; }
+  .product-tag {
+    display: inline-block; background: var(--green-dark); color: white;
+    font-size: 0.7rem; padding: 0.3rem 0.8rem; border-radius: 20px;
+    font-family: 'Montserrat', sans-serif; font-weight: 600;
+  }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0f2a1e; color: rgba(255,255,255,0.8);
+    padding: 4rem 4rem 2rem;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 3rem;
+  }
+  .footer-brand h3 {
+    font-family: 'Montserrat', sans-serif; font-size: 1.1rem;
+    font-weight: 800; color: white; text-transform: uppercase;
+    letter-spacing: 1px; margin-bottom: 0.3rem;
+  }
+  .footer-brand p { font-size: 0.88rem; line-height: 1.7; margin: 0.8rem 0; }
+  .footer-col h4 {
+    font-family: 'Montserrat', sans-serif; font-size: 0.8rem;
+    font-weight: 700; text-transform: uppercase; color: var(--gold);
+    letter-spacing: 2px; margin-bottom: 1.2rem;
+  }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.6rem; }
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.87rem;
+    transition: color 0.2s;
+  }
+  .footer-col ul li a:hover { color: var(--gold); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 1.5rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-bottom p { font-size: 0.8rem; }
+  .roc-footer { color: var(--gold); font-weight: 600; }
+  .social-links { display: flex; gap: 0.75rem; }
+  .social-links a {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.1); display: flex;
+    align-items: center; justify-content: center;
+    color: white; text-decoration: none; font-size: 1rem;
+    transition: background 0.2s;
+  }
+  .social-links a:hover { background: var(--gold); }
+
+  /* ─── CALL BANNER ─── */
+  .call-banner {
+    background: linear-gradient(135deg, var(--green-dark) 0%, #0d3320 100%);
+    padding: 3.5rem 4rem; text-align: center;
+  }
+  .call-banner h2 {
+    font-family: 'Montserrat', sans-serif; font-size: 2.2rem;
+    font-weight: 800; color: white; margin-bottom: 0.5rem;
+  }
+  .call-banner p { color: rgba(255,255,255,0.8); margin-bottom: 1.5rem; font-size: 1rem; }
+  .call-banner .phone {
+    font-family: 'Montserrat', sans-serif; font-size: 2.5rem;
+    font-weight: 800; color: var(--gold); text-decoration: none;
+    display: block; margin-bottom: 1.5rem;
+  }
+  .call-banner .phone:hover { color: #e0bb5a; }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 1024px) {
+    .features-grid, .services-grid, .reviews-grid, .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .hero-content { padding: 0 3rem; }
+    .hero-title { font-size: 2.8rem; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 70px; left: 0; right: 0; background: var(--green-dark); padding: 1rem 0; }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    .hero-title { font-size: 2.2rem; }
+    .hero-content { padding: 0 2rem; }
+    .story-grid, .contact-grid { grid-template-columns: 1fr; }
+    .features-grid, .services-grid, .reviews-grid, .products-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    .gallery-item:nth-child(5) { grid-column: span 1; aspect-ratio: 1; }
+    .section { padding: 3rem 1.5rem; }
+    .stats-bar { padding: 2rem 1.5rem; }
+    .footer-grid { grid-template-columns: 1fr; }
+    .call-banner { padding: 2.5rem 1.5rem; }
+    .call-banner .phone { font-size: 1.8rem; }
+    .products-grid { padding: 2rem 1.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand" onclick="showPage('home')">
+    <span class="brand-name">Tri State Turf</span>
+    <span class="brand-sub">& Landscaping, LLC</span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" onclick="showPage('home')" data-page="home" class="active">Home</a></li>
+    <li><a href="#" onclick="showPage('story')" data-page="story">Our Story</a></li>
+    <li><a href="#" onclick="showPage('services')" data-page="services">Services</a></li>
+    <li><a href="#" onclick="showPage('pet-turf')" data-page="pet-turf">Pet Turf</a></li>
+    <li><a href="#" onclick="showPage('turf-products')" data-page="turf-products">Turf Products</a></li>
+    <li><a href="#" onclick="showPage('gallery')" data-page="gallery">Gallery</a></li>
+    <li><a href="#" onclick="showPage('testimonies')" data-page="testimonies">Reviews</a></li>
+    <li><a href="#" onclick="showPage('contact')" data-page="contact" class="nav-cta">Free Estimate</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ════════════ HOME PAGE ════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO SLIDESHOW -->
+  <div class="hero">
+    <div class="hero-slide active" style="background-image:url('https://lh3.googleusercontent.com/gps-cs-s/APNQkAH7E46qtSyy-UlodTaZ1zeE1-rH_YzUTSqZipuWZenELVGosFtdc0PotLTETqZ-786hIqUTTJr0YDbTxiTviJC5twue5C_0P-5NPHX3K8lETzEMrK_Fp4l7_G2qYSYWUdJGw_Pl=w1200-h900-k-no')"></div>
+    <div class="hero-slide" style="background-image:url('https://lh3.googleusercontent.com/grass-cs/ANxoTn2cmT2DvIMF-ol85Ia_mD02kFQK_HczUWvjt8Rfh-37cH7-17AFUC3VGxgqa0GJYMfNMAFml21w7jpmZ-oN0tW2bGvKa-EP7RTtbI31W07I1XtnERyMcIDgeKsFSnJnzvZPSeH5UGX0n-1k=w1200-h900-k-no')"></div>
+    <div class="hero-slide" style="background-image:url('https://lh3.googleusercontent.com/grass-cs/ANxoTn13s6mXVAgOqr28266c0beSD9WyldFzkkmvp0N_u7G_unbRt0DqnbeDtcu1z8qxxmmykXg2IECvM_rq_-FsHnT-HJmu_3RQmSgDKAr4h6SweXnDsK56Pn2Yr8CjK0j7CqDccjG1dca5ujdo=w1200-h900-k-no')"></div>
+    <div class="hero-slide" style="background-image:url('https://lh3.googleusercontent.com/grass-cs/ANxoTn1LANoKBITKcOVyM8q7QQgx8DPSjttWv7_Weo5YJv4yJCrwvAX8e2eI_w8KZnUHs3EDQz83TmPCbLNV7cBvc0BduneCj3IkKcx-OG-dE4b8dq0jSPGTy15wASUC5drPgGLxl2oRwI-_n4Pa=w1200-h900-k-no')"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <span class="hero-tag">Licensed · Bonded · Insured · ROC #330825</span>
+      <h1 class="hero-title">Transform Your<br><span>Outdoor Space</span></h1>
+      <p class="hero-subtitle">We believe every outdoor space has the potential to inspire. Our landscape specialists approach each project with artistry and intention — because it's not just landscaping, it's transformation.</p>
+      <div class="hero-buttons">
+        <a class="btn-primary" href="#" onclick="showPage('contact')">Get a Free Estimate</a>
+        <a class="btn-outline" href="#" onclick="showPage('gallery')">View Our Work</a>
+      </div>
+    </div>
+    <div class="hero-dots" id="heroDots"></div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat"><div class="stat-number">4.5★</div><div class="stat-label">Google Rating</div></div>
+    <div class="stat"><div class="stat-number">42+</div><div class="stat-label">5-Star Reviews</div></div>
+    <div class="stat"><div class="stat-number">15+</div><div class="stat-label">Years Experience</div></div>
+    <div class="stat"><div class="stat-number">100%</div><div class="stat-label">Licensed & Insured</div></div>
+  </div>
+
+  <!-- WHAT WE DO -->
+  <div class="section">
+    <div class="text-center">
+      <span class="section-tag">What We Do</span>
+      <h2 class="section-title">Complete Landscaping Solutions</h2>
+      <p class="section-sub">From professional CAD design to full installation — we handle every aspect of your outdoor transformation.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <span class="feature-icon">📐</span>
+        <div class="feature-title">Professional CAD Design</div>
+        <p class="feature-desc">We create detailed CAD landscape plans tailored to your vision — from small gardens to large-scale developments, with precision and creativity.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🌿</span>
+        <div class="feature-title">Outdoor Living Environments</div>
+        <p class="feature-desc">Turn your backyard into a true living space. We design and build patios, turf areas, and outdoor retreats you'll enjoy year-round.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🚜</span>
+        <div class="feature-title">Bobcat & Excavator Services</div>
+        <p class="feature-desc">Full grading, excavation, and earth-moving services using professional equipment for both residential and commercial projects.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🏡</span>
+        <div class="feature-title">Artificial Turf Installation</div>
+        <p class="feature-desc">Premium artificial turf for front yards, backyards, pet areas, and putting greens. Beautiful, low-maintenance, and water-saving.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">🪨</span>
+        <div class="feature-title">Rock & Desert Landscaping</div>
+        <p class="feature-desc">Expert desert landscaping with decorative rock, native plants, curbing, and drought-resistant design perfect for the Southwest climate.</p>
+      </div>
+      <div class="feature-card">
+        <span class="feature-icon">💧</span>
+        <div class="feature-title">Drainage Solutions</div>
+        <p class="feature-desc">Protect your property with professionally engineered yard drainage systems designed to handle Arizona's monsoon season.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOME GALLERY PREVIEW -->
+  <div class="section section-alt">
+    <div class="text-center">
+      <span class="section-tag">Our Work</span>
+      <h2 class="section-title">Recent Projects</h2>
+      <p class="section-sub">Real results from real customers — photos pulled directly from our Google Reviews.</p>
+    </div>
+    <div class="gallery-grid" id="homeGallery"></div>
+    <div style="text-align:center;margin-top:2rem;">
+      <a class="btn-primary" href="#" onclick="showPage('gallery')">View Full Gallery</a>
+    </div>
+  </div>
+
+  <!-- TESTIMONIAL PREVIEW -->
+  <div class="section">
+    <div class="text-center">
+      <span class="section-tag">What Customers Say</span>
+      <h2 class="section-title">Rated 4.5★ on Google</h2>
+      <p class="section-sub">Don't take our word for it — here's what our customers are saying.</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"Damon at Tri-State Turf was amazing to work with. He went above and beyond what was expected. Every employee that worked at our house was friendly, knowledgeable and did a great job! We are beyond happy with the final result. Our turf turned out beautiful!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">B</div>
+          <div>
+            <div class="reviewer-name">Brent Deming</div>
+            <div class="reviewer-meta">Artificial Turf Installation</div>
+            <div class="google-badge">★ Google Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"We can not say enough about Tri State Turf. Their crew and office staff are exceptional. They totally transformed our dirty, dusty, gravel filled backyard into a place we actually enjoy spending time in. We highly recommend them for any of your landscape needs!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">C</div>
+          <div>
+            <div class="reviewer-name">Cindy Rowland</div>
+            <div class="reviewer-meta">Full Backyard Transformation</div>
+            <div class="google-badge">★ Google Review</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        <p class="review-text">"If you want to work with a business that is honest and does what they say they will do, TriState Turf and Landscaping are the ones to go to. Damon was always very professional, respectful and accommodating. I couldn't be happier with the end result!"</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">C</div>
+          <div>
+            <div class="reviewer-name">Cheri Sparks</div>
+            <div class="reviewer-meta">Landscape Installation</div>
+            <div class="google-badge">★ Google Review</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <a class="btn-primary" href="#" onclick="showPage('testimonies')">Read All Reviews</a>
+    </div>
+  </div>
+
+  <!-- CALL BANNER -->
+  <div class="call-banner">
+    <h2>Ready to Transform Your Yard?</h2>
+    <p>Free estimates — commercial and residential — Bullhead City, AZ and surrounding tri-state area</p>
+    <a class="phone" href="tel:9282019514">(928) 201-9514</a>
+    <a class="btn-primary" href="#" onclick="showPage('contact')">Request Free Estimate</a>
+  </div>
+
+</div><!-- /page-home -->
+
+
+<!-- ════════════ OUR STORY PAGE ════════════ -->
+<div id="page-story" class="page">
+  <div class="section">
+    <div class="story-grid">
+      <div class="story-img-wrap">
+        <img class="story-img" src="https://lh3.googleusercontent.com/grass-cs/ANxoTn2oFVuqzwtH2HzYf9Q-tFxCBlkABPd6HJhij58WfvAs_ZLrVtsQ3F4h59bd8rt-L5bBUt91293vob7HnZwJNTP-0p3yOm0MkQ8chDgwNRn8HmxmYlBQTz48ITL0zD7rnhe36yie2AHjubg=w1200-h900-k-no" alt="Tri State Turf Project">
+        <div class="story-badge">
+          <div class="num">15+</div>
+          <div class="txt">Years of Excellence</div>
+        </div>
+      </div>
+      <div class="story-content">
+        <span class="section-tag">Our Story</span>
+        <h2>Quality. Integrity. Craftsmanship.</h2>
+        <p>Tri-State Turf and Landscaping, LLC was founded on a simple belief: every outdoor space deserves expert care and a personal touch. Based in Bullhead City, AZ, we serve the tri-state area with full-service landscaping, artificial turf installation, CAD design, and excavation services.</p>
+        <p>Our owner Damon and his team bring years of hands-on experience to every project. We take the time to understand your vision, walk your property, and deliver results that exceed expectations — on time and on budget.</p>
+        <p>We're proud to be licensed, bonded, and insured for both commercial and residential work throughout Arizona.</p>
+        <ul>
+          <li>Licensed, Bonded & Insured — ROC #330825</li>
+          <li>Commercial & Residential Experts</li>
+          <li>Professional CAD Design Services</li>
+          <li>Serving Bullhead City & Tri-State Area</li>
+          <li>Free Estimates on All Projects</li>
+          <li>Locally Owned & Operated</li>
+        </ul>
+        <span class="roc-badge">ROC License #330825</span>
+      </div>
+    </div>
+  </div>
+  <div class="call-banner">
+    <h2>Let's Start Your Project</h2>
+    <p>Contact us today for a free on-site estimate</p>
+    <a class="phone" href="tel:9282019514">(928) 201-9514</a>
+    <a class="btn-primary" href="#" onclick="showPage('contact')">Get Free Estimate</a>
+  </div>
+</div>
+
+
+<!-- ════════════ SERVICES PAGE ════════════ -->
+<div id="page-services" class="page">
+  <div class="products-hero" style="background-image:url('https://lh3.googleusercontent.com/gps-cs-s/APNQkAH7E46qtSyy-UlodTaZ1zeE1-rH_YzUTSqZipuWZenELVGosFtdc0PotLTETqZ-786hIqUTTJr0YDbTxiTviJC5twue5C_0P-5NPHX3K8lETzEMrK_Fp4l7_G2qYSYWUdJGw_Pl=w1200-h900-k-no')">
+    <div class="products-hero-content">
+      <h1>Our Services</h1>
+      <p>Complete landscaping solutions for residential & commercial</p>
+    </div>
+  </div>
+  <div class="section">
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-img"><img src="https://lh3.googleusercontent.com/grass-cs/ANxoTn2cmT2DvIMF-ol85Ia_mD02kFQK_HczUWvjt8Rfh-37cH7-17AFUC3VGxgqa0GJYMfNMAFml21w7jpmZ-oN0tW2bGvKa-EP7RTtbI31W07I1XtnERyMcIDgeKsFSnJnzvZPSeH5UGX0n-1k=w1200-h900-k-no" alt="Artificial Turf"></div>
+        <div class="service-body"><div class="service-name">Artificial Turf Installation</div><p class="service-desc">Professional installation of premium artificial turf for yards, patios, pet areas, and putting greens. Water-saving and beautiful year-round.</p></div>
+      </div>
+      <div class="service-card">
+        <div class="service-img"><img src="https://lh3.googleusercontent.com/grass-cs/ANxoTn13s6mXVAgOqr28266c0beSD9WyldFzkkmvp0N_u7G_unbRt0DqnbeDtcu1z8qxxmmykXg2IECvM_rq_-FsHnT-HJmu_3RQmSgDKAr4h6SweXnDsK56Pn2Yr8CjK0j7CqDccjG1dca5ujdo=w1200-h900-k-no" alt="Backyard Landscaping"></div>
+        <div class="service-body"><div class="service-name">Backyard Landscaping</div><p class="service-desc">Complete backyard transformations including turf, plants, rock, curbing, and outdoor living spaces. Turn your backyard into an oasis.</p></div>
+      </div>
+      <div class="service-card">
+        <div class="service-img"><img src="https://lh3.googleusercontent.com/grass-cs/ANxoTn1LANoKBITKcOVyM8q7QQgx8DPSjttWv7_Weo5YJv4yJCrwvAX8e2eI_w8KZnUHs3EDQz83TmPCbLNV7cBvc0BduneCj3IkKcx-OG-dE4b8dq0jSPGTy15wASUC5drPgGLxl2oRwI-_n4Pa=w1200-h900-k-no" alt="Front Yard"></div>
+        <div class="service-body"><div class="service-name">Front Yard Landscaping</div><p class="service-desc">Boost your curb appeal with professional front yard design — decorative rock, plants, curbing, and turf installations.</p></div>
+      </div>
+      <div class="service-card">
+        <div class="service-img"><img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAH7E46qtSyy-UlodTaZ1zeE1-rH_YzUTSqZipuWZenELVGosFtdc0PotLTETqZ-786hIqUTTJr0YDbTxiTviJC5twue5C_0P-5NPHX3K8lETzEMrK_Fp4l7_G2qYSYWUdJGw_Pl=w1200-h900-k-no" alt="CAD Design"></div>
+        <div class="service-body"><div class="service-name">Professional CAD Design</div><p class="service-desc">Detailed landscape CAD plans for any project size. We help you visualize your space before a single shovel hits the ground.</p></div>
+      </div>
+      <div class="service-card">
+        <div class="service-img"><img src="https://lh3.googleusercontent.com/grass-cs/ANxoTn0jSAI-_LIZXnKuzHSZ694bhb6ePtcLuMmnIqb2j-pwKoC4JUMZmyecoAEfnxVHPdN9TKoYQMt3zmPirS6j7eCNx96fFF90A6c5elLPY6Seg38QXBrfFl95a7c7gF3NibYzjvutKoLU8eZe=w1200-h900-k-no" alt="Excavator Services"></div>
+        <div class="service-body"><div class="service-name">Bobcat & Excavator Services</div><p class="service-desc">Full excavation and grading with professional equipment — ideal for site prep, drainage, and large landscape projects.</p></div>
+      </div>
+      <div class="service-card">
+        <div class="service-img"><img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAH9DcXHQGy798GrVHGDv51pWZR75Zg-707W3T-VK0PvSzDhip6Fc5H6TDwlUx7iSkjBCR3YYzu_9B7pt3KnSerz-qaN4MyL5zBKosZMIlH_YoAM4xhxKTj3R0IlOq-sm3dK1zk=w1200-h900-k-no" alt="Rock Landscaping"></div>
+        <div class="service-body"><div class="service-name">Rock & Desert Landscaping</div><p class="service-desc">Expert desert landscaping with decorative rock, native plants, boulders, and drought-resistant designs built for Arizona.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="call-banner">
+    <h2>Ready for a Free Estimate?</h2>
+    <p>We serve Bullhead City, Laughlin, Fort Mohave, and the tri-state area</p>
+    <a class="phone" href="tel:9282019514">(928) 201-9514</a>
+    <a class="btn-primary" href="#" onclick="showPage('contact')">Request Estimate</a>
+  </div>
+</div>
+
+
+<!-- ════════════ PET TURF PAGE ════════════ -->
+<div id="page-pet-turf" class="page">
+  <div class="products-hero" style="background-image:url('https://lh3.googleusercontent.com/grass-cs/ANxoTn2oFVuqzwtH2HzYf9Q-tFxCBlkABPd6HJhij58WfvAs_ZLrVtsQ3F4h59bd8rt-L5bBUt91293vob7HnZwJNTP-0p3yOm0MkQ8chDgwNRn8HmxmYlBQTz48ITL0zD7rnhe36yie2AHjubg=w1200-h900-k-no')">
+    <div class="products-hero-content">
+      <h1>Pet Turf Products</h1>
+      <p>Safe, durable, and easy-to-clean artificial turf designed for your pets</p>
+    </div>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img"><img src="https://lh3.googleusercontent.com/grass-cs/ANxoTn2cmT2DvIMF-ol85Ia_mD02kFQK_HczUWvjt8Rfh-37cH7-17AFUC3VGxgqa0GJYMfNMAFml21w7jpmZ-oN0tW2bGvKa-EP7RTtbI31W07I1XtnERyMcIDgeKsFSnJnzvZPSeH5UGX0n-1k=w1200-h900-k-no" alt="Pet Turf"></div>
+      <div class="product-body">
+        <div class="product-name">Premium Pet Turf</div>
+        <p class="product-desc">Our top-rated pet turf is specifically engineered for heavy pet use. Features superior drainage, antimicrobial infill, and extra durability.</p>
+        <span class="product-tag">Best Seller</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img"><img src="https://lh3.googleusercontent.com/grass-cs/ANxoTn13s6mXVAgOqr28266c0beSD9WyldFzkkmvp0N_u7G_unbRt0DqnbeDtcu1z8qxxmmykXg2IECvM_rq_-FsHnT-HJmu_3RQmSgDKAr4h6SweXnDsK56Pn2Yr8CjK0j7CqDccjG1dca5ujdo=w1200-h900-k-no" alt="Dog Run Turf"></div>
+      <div class="product-body">
+        <div class="product-name">Dog Run Turf System</div>
+        <p class="product-desc">Purpose-built for dog runs and kennels. High drainage capacity, antimicrobial protection, and soft on paws. Easy to rinse clean.</p>
+        <span class="product-tag">Popular</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-img"><img src="https://lh3.googleusercontent.com/grass-cs/ANxoTn1LANoKBITKcOVyM8q7QQgx8DPSjttWv7_Weo5YJv4yJCrwvAX8e2eI_w8KZnUHs3EDQz83TmPCbLNV7cBvc0BduneCj3IkKcx-OG-dE4b8dq0jSPGTy15wASUC5drPgGLxl2oRwI-_n4Pa=w1200-h900-k-no" alt="Backyard Pet Area"></div>
+      <div class="product-body">
+        <div class="product-name">Full Backyard Pet Area</div>
+        <p class="product-desc">Complete backyard transformation with pet-safe turf, pea gravel borders, and drainage solutions. Dog-approved and owner-approved!</p>
+        <span class="product-tag">Complete Package</span>
+      </div>
+    </div>
+  </div>
+  <div class="section">
+    <div class="text-center">
+      <span class="section-tag">Why Pet Turf?</span>
+      <h2 class="section-title">Perfect for Your Pets</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card"><span class="feature-icon">🐾</span><div class="feature-title">Pet-Safe Materials</div><p class="feature-desc">All our pet turf products are non-toxic and safe for dogs, cats, and other pets. No harmful chemicals or pesticides needed.</p></div>
+      <div class="feature-card"><span class="feature-icon">💧</span><div class="feature-title">Superior Drainage</div><p class="feature-desc">Advanced drainage systems allow liquids to pass through quickly, keeping the surface clean, dry, and odor-free.</p></div>
+      <div class="feature-card"><span class="feature-icon">🧹</span><div class="feature-title">Easy to Clean</div><p class="feature-desc">Simply rinse with water. Antimicrobial infill controls bacteria and odors, making maintenance simple and hassle-free.</p></div>
+    </div>
+  </div>
+  <div class="call-banner">
+    <h2>Get a Pet Turf Quote</h2>
+    <p>We'll help you choose the perfect turf for your pets</p>
+    <a class="phone" href="tel:9282019514">(928) 201-9514</a>
+    <a class="btn-primary" href="#" onclick="showPage('contact')">Free Estimate</a>
+  </div>
+</div>
+
+
+<!-- ════════════ TURF PRODUCTS PAGE ════════════ -->
+<div id="page-turf-products" class="page">
+  <div class="products-hero" style="background-image:url('https://lh3.googleusercontent.com/gps-cs-s/APNQkAH7E46qtSyy-UlodTaZ1zeE1-rH_YzUTSqZipuWZenELVGosFtdc0PotLTETqZ-786hIqUTTJr0YDbTxiTviJC5twue5C_0P-5NPHX3K8lETzEMrK_Fp4l7_G2qYSYWUdJGw_Pl=w1200-h900-k-no')">
+    <div class="products-hero-content">
+      <h1>Turf Products</h1>
+      <p>Premium artificial turf for every application</p>
+    </div>
+  </div>
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-img"><img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAH7E46qtSyy-UlodTaZ1zeE1-rH_YzUTSqZipuWZenELVGosFtdc0PotLTETqZ-786hIqUTTJr0YDbTxiTviJC5twue5C_0P-5NPHX3K8lETzEMrK_Fp4l7_G2qYSYWUdJGw_Pl=w1200-h900-k-no" alt="Residential Turf"></div>
+      <div class="product-body"><div class="product-name">Residential Turf</div><p class="product-desc">Beautiful, lush artificial grass for front and back yards. Natural appearance with a realistic texture that stays green year-round without water.</p><span class="product-tag">Most Popular</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img"><img src="https://lh3.googleusercontent.com/grass-cs/ANxoTn2cmT2DvIMF-ol85Ia_mD02kFQK_HczUWvjt8Rfh-37cH7-17AFUC3VGxgqa0GJYMfNMAFml21w7jpmZ-oN0tW2bGvKa-EP7RTtbI31W07I1XtnERyMcIDgeKsFSnJnzvZPSeH5UGX0n-1k=w1200-h900-k-no" alt="Rooftop & Patio"></div>
+      <div class="product-body"><div class="product-name">Rooftop & Patio Turf</div><p class="product-desc">UV-stable and heat-resistant turf for patios, decks, and rooftop applications. Transforms any hard surface into a comfortable green space.</p><span class="product-tag">Commercial Grade</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img"><img src="https://lh3.googleusercontent.com/grass-cs/ANxoTn13s6mXVAgOqr28266c0beSD9WyldFzkkmvp0N_u7G_unbRt0DqnbeDtcu1z8qxxmmykXg2IECvM_rq_-FsHnT-HJmu_3RQmSgDKAr4h6SweXnDsK56Pn2Yr8CjK0j7CqDccjG1dca5ujdo=w1200-h900-k-no" alt="Putting Green Turf"></div>
+      <div class="product-body"><div class="product-name">Putting Green Turf</div><p class="product-desc">Custom putting greens for your backyard. True ball roll, adjustable hole placements — perfect for golf enthusiasts of all skill levels.</p><span class="product-tag">Custom</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img"><img src="https://lh3.googleusercontent.com/grass-cs/ANxoTn1LANoKBITKcOVyM8q7QQgx8DPSjttWv7_Weo5YJv4yJCrwvAX8e2eI_w8KZnUHs3EDQz83TmPCbLNV7cBvc0BduneCj3IkKcx-OG-dE4b8dq0jSPGTy15wASUC5drPgGLxl2oRwI-_n4Pa=w1200-h900-k-no" alt="Sports Turf"></div>
+      <div class="product-body"><div class="product-name">Sports & Play Turf</div><p class="product-desc">Durable high-traffic turf for play areas, sports courts, and active spaces. Shock-absorbing infill for safety and comfort.</p><span class="product-tag">High Traffic</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img"><img src="https://lh3.googleusercontent.com/grass-cs/ANxoTn2oFVuqzwtH2HzYf9Q-tFxCBlkABPd6HJhij58WfvAs_ZLrVtsQ3F4h59bd8rt-L5bBUt91293vob7HnZwJNTP-0p3yOm0MkQ8chDgwNRn8HmxmYlBQTz48ITL0zD7rnhe36yie2AHjubg=w1200-h900-k-no" alt="Commercial Turf"></div>
+      <div class="product-body"><div class="product-name">Commercial Turf</div><p class="product-desc">Commercial-grade artificial turf for HOAs, businesses, hotels, and large-scale properties. Low maintenance and always professional looking.</p><span class="product-tag">Commercial</span></div>
+    </div>
+    <div class="product-card">
+      <div class="product-img"><img src="https://lh3.googleusercontent.com/gps-cs-s/APNQkAH9DcXHQGy798GrVHGDv51pWZR75Zg-707W3T-VK0PvSzDhip6Fc5H6TDwlUx7iSkjBCR3YYzu_9B7pt3KnSerz-qaN4MyL5zBKosZMIlH_YoAM4xhxKTj3R0IlOq-sm3dK1zk=w1200-h900-k-no" alt="Landscape Design"></div>
+      <div class="product-body"><div class="product-name">Turf + Rock Combos</div><p class="product-desc">The best of both worlds — artificial turf combined with decorative rock, curbing, and desert plants for a complete Southwest aesthetic.</p><span class="product-tag">Full Package</span></div>
+    </div>
+  </div>
+  <div class="call-banner">
+    <h2>Not Sure Which Turf Is Right for You?</h2>
+    <p>We'll help you pick the perfect product for your project and budget</p>
+    <a class="phone" href="tel:9282019514">(928) 201-9514</a>
+    <a class="btn-primary" href="#" onclick="showPage('contact')">Get a Free Quote</a>
+  </div>
+</div>
+
+
+<!-- ════════════ PHOTO GALLERY PAGE ════════════ -->
+<div id="page-gallery" class="page">
+  <div class="section">
+    <div class="text-center">
+      <span class="section-tag">Photo Gallery</span>
+      <h2 class="section-title">Our Work Speaks for Itself</h2>
+      <p class="section-sub">Photos from real customer reviews — follow us on Facebook for more project updates.</p>
+    </div>
+    <div class="gallery-grid" id="fullGallery" style="grid-template-columns:repeat(4,1fr);"></div>
+    <div style="text-align:center;margin-top:2.5rem;">
+      <a class="btn-primary" href="https://www.facebook.com/pages/Tri-State-Turf/112397068824186" target="_blank">Follow Us on Facebook</a>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════ TESTIMONIES PAGE ════════════ -->
+<div id="page-testimonies" class="page">
+  <div class="section">
+    <div class="text-center">
+      <span class="section-tag">Customer Reviews</span>
+      <h2 class="section-title">What Our Customers Say</h2>
+      <p class="section-sub">Rated 4.5 stars on Google with over 42 reviews. Here's what real customers say about working with Tri State Turf.</p>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"Damon at Tri-State Turf was amazing to work with. He went above and beyond what was expected of him and his Company. Every employee was friendly, knowledgeable and did a great job! We are beyond happy with the final result. Our turf turned out beautiful!"</p><div class="reviewer"><div class="reviewer-avatar">B</div><div><div class="reviewer-name">Brent Deming</div><div class="reviewer-meta">Artificial Turf Installation · Aug 2025</div><div class="google-badge">★ Google Review</div></div></div></div>
+
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"We can not say enough about Tri State Turf. Their crew and office staff are exceptional. They totally transformed our dirty, dusty, gravel filled backyard into a place we actually enjoy! We can't wait for the cooler weather to entertain. Highly recommend for any landscape needs."</p><div class="reviewer"><div class="reviewer-avatar">C</div><div><div class="reviewer-name">Cindy Rowland</div><div class="reviewer-meta">Full Backyard Transformation · 2 years ago</div><div class="google-badge">★ Google Review</div></div></div></div>
+
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"If you want to work with a business that is honest and does what they say they will do, TriState Turf and Landscaping are the ones to go to. Damon was always very professional, respectful and accommodating. I couldn't be happier with the end result! Dog approved!"</p><div class="reviewer"><div class="reviewer-avatar">C</div><div><div class="reviewer-name">Cheri Sparks</div><div class="reviewer-meta">Landscape Installation · 4 months ago</div><div class="google-badge">★ Google Review</div></div></div></div>
+
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"We came to Tri State Turf with an idea and a plan of what we wanted to make our backyard oasis complete. Damon, his foreman Diego and the crew quickly and efficiently went to work and completed it in a timely manner. We would not hesitate to recommend them to anyone."</p><div class="reviewer"><div class="reviewer-avatar">T</div><div><div class="reviewer-name">Tim Good</div><div class="reviewer-meta">Backyard Oasis · Edited a year ago</div><div class="google-badge">★ Google Review</div></div></div></div>
+
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"We would like to thank Dameon for a great design, Megan for keeping us up to date with scheduling, and the crew for doing such a wonderful job on both our front and backyard landscapings. You can see from the photos the beautiful work they do. Still using their maintenance services!"</p><div class="reviewer"><div class="reviewer-avatar">N</div><div><div class="reviewer-name">Nascar Couple</div><div class="reviewer-meta">Front & Back Landscaping · 3 years ago</div><div class="google-badge">★ Google Review</div></div></div></div>
+
+      <div class="review-card"><div class="stars">★★★★★</div><p class="review-text">"I now have the most beautiful back yard! Damon and the foreman Diego made my dream come true! From the curbing to bringing in the rock to planting my palms and the laying of the turf, they were amazing! Thank you Tri/State for the amazing coordinated job that was done!"</p><div class="reviewer"><div class="reviewer-avatar">P</div><div><div class="reviewer-name">Patricia Cicconi</div><div class="reviewer-meta">Full Yard Transformation · a year ago</div><div class="google-badge">★ Google Review</div></div></div></div>
+    </div>
+
+    <div style="margin-top:3rem;background:var(--gray-light);border-radius:12px;padding:2.5rem;text-align:center;">
+      <h3 style="font-family:'Montserrat',sans-serif;color:var(--green-dark);margin-bottom:0.5rem;">See All Our Reviews on Google</h3>
+      <p style="color:var(--gray-text);margin-bottom:1.5rem;">42+ reviews and counting — search "Tri State Turf and Landscaping" on Google Maps</p>
+      <div style="font-size:2.5rem;color:#f59e0b;margin-bottom:0.5rem;">★★★★½</div>
+      <div style="font-family:'Montserrat',sans-serif;font-weight:700;color:var(--green-dark);">4.5 out of 5 stars</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════ CONTACT PAGE ════════════ -->
+<div id="page-contact" class="page">
+  <div class="section">
+    <span class="section-tag">Get In Touch</span>
+    <h2 class="section-title">Request a Free Estimate</h2>
+    <p class="section-sub">We respond quickly — usually within the same business day. Let's talk about your project!</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Contact Information</h3>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div><h4>Phone</h4><a href="tel:9282019514">(928) 201-9514</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div><h4>Address</h4><p>2580 AZ-95 #213a<br>Bullhead City, AZ 86442</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🌐</div>
+          <div><h4>Website</h4><a href="https://www.tri-state-turf.com" target="_blank">tri-state-turf.com</a></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🏷️</div>
+          <div><h4>License</h4><p>ROC #330825<br>Licensed · Bonded · Insured</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div><h4>Hours</h4><p>Monday – Friday: 7:00 AM – 5:00 PM<br>Saturday: By Appointment</p></div>
+        </div>
+        <div style="margin-top:1.5rem;">
+          <img src="https://lh3.googleusercontent.com/grass-cs/ANxoTn2oFVuqzwtH2HzYf9Q-tFxCBlkABPd6HJhij58WfvAs_ZLrVtsQ3F4h59bd8rt-L5bBUt91293vob7HnZwJNTP-0p3yOm0MkQ8chDgwNRn8HmxmYlBQTz48ITL0zD7rnhe36yie2AHjubg=w1200-h900-k-no" alt="Our Work" style="width:100%;border-radius:10px;object-fit:cover;height:220px;">
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>📋 Free Estimate Request</h3>
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="John"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>Phone</label><input type="tel" placeholder="(928) 555-0000"></div>
+          <div class="form-group"><label>Email</label><input type="email" placeholder="john@email.com"></div>
+        </div>
+        <div class="form-group">
+          <label>Service Needed</label>
+          <select>
+            <option>Select a service...</option>
+            <option>Artificial Turf Installation</option>
+            <option>Backyard Landscaping</option>
+            <option>Front Yard Landscaping</option>
+            <option>Pet Turf</option>
+            <option>Professional CAD Design</option>
+            <option>Rock & Desert Landscaping</option>
+            <option>Bobcat / Excavator Services</option>
+            <option>Drainage Solutions</option>
+            <option>Putting Green</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Project Details</label><textarea placeholder="Tell us about your project, approximate size, timeline, and any specific ideas you have..."></textarea></div>
+        <button class="btn-primary" style="width:100%;font-size:0.9rem;padding:1rem;" onclick="alert('Thank you! Please call us directly at (928) 201-9514 or email to submit your request.')">Send Estimate Request</button>
+        <p style="font-size:0.78rem;color:#999;text-align:center;margin-top:1rem;">Or call us directly: <a href="tel:9282019514" style="color:var(--green-mid);font-weight:600;">(928) 201-9514</a></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <h3>Tri State Turf & Landscaping, LLC</h3>
+      <p style="color:var(--gold);font-size:0.8rem;font-family:'Montserrat',sans-serif;font-weight:600;letter-spacing:2px;text-transform:uppercase;">Quality · Integrity · Craftsmanship</p>
+      <p>Transforming outdoor spaces in Bullhead City, Laughlin, Fort Mohave, and the entire tri-state area. Licensed, bonded, and insured.</p>
+      <p style="margin-top:0.5rem;"><span class="roc-footer">ROC #330825</span></p>
+      <div class="social-links" style="margin-top:1rem;">
+        <a href="https://www.facebook.com/pages/Tri-State-Turf/112397068824186" target="_blank">f</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('services')">Artificial Turf</a></li>
+        <li><a href="#" onclick="showPage('services')">Backyard Landscaping</a></li>
+        <li><a href="#" onclick="showPage('services')">Front Yard Landscaping</a></li>
+        <li><a href="#" onclick="showPage('services')">CAD Design</a></li>
+        <li><a href="#" onclick="showPage('services')">Excavator Services</a></li>
+        <li><a href="#" onclick="showPage('services')">Rock Landscaping</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('turf-products')">Residential Turf</a></li>
+        <li><a href="#" onclick="showPage('turf-products')">Commercial Turf</a></li>
+        <li><a href="#" onclick="showPage('pet-turf')">Pet Turf</a></li>
+        <li><a href="#" onclick="showPage('turf-products')">Putting Greens</a></li>
+        <li><a href="#" onclick="showPage('turf-products')">Sports Turf</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#" onclick="showPage('story')">Our Story</a></li>
+        <li><a href="#" onclick="showPage('gallery')">Photo Gallery</a></li>
+        <li><a href="#" onclick="showPage('testimonies')">Reviews</a></li>
+        <li><a href="#" onclick="showPage('contact')">Free Estimate</a></li>
+        <li><a href="tel:9282019514">(928) 201-9514</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Tri State Turf and Landscaping, LLC · All Rights Reserved · Bullhead City, AZ 86442</p>
+    <p>Licensed · Bonded · Insured · <span class="roc-footer">ROC #330825</span></p>
+  </div>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <span class="lb-close" onclick="closeLightbox()">×</span>
+  <button class="lb-prev" onclick="lbNav(-1)">‹</button>
+  <img id="lbImg" src="" alt="">
+  <button class="lb-next" onclick="lbNav(1)">›</button>
+</div>
+
+<script>
+// ─── PHOTOS ───
+const photos = [
+  'https://lh3.googleusercontent.com/gps-cs-s/APNQkAH7E46qtSyy-UlodTaZ1zeE1-rH_YzUTSqZipuWZenELVGosFtdc0PotLTETqZ-786hIqUTTJr0YDbTxiTviJC5twue5C_0P-5NPHX3K8lETzEMrK_Fp4l7_G2qYSYWUdJGw_Pl=w1200-h900-k-no',
+  'https://lh3.googleusercontent.com/grass-cs/ANxoTn2cmT2DvIMF-ol85Ia_mD02kFQK_HczUWvjt8Rfh-37cH7-17AFUC3VGxgqa0GJYMfNMAFml21w7jpmZ-oN0tW2bGvKa-EP7RTtbI31W07I1XtnERyMcIDgeKsFSnJnzvZPSeH5UGX0n-1k=w1200-h900-k-no',
+  'https://lh3.googleusercontent.com/grass-cs/ANxoTn13s6mXVAgOqr28266c0beSD9WyldFzkkmvp0N_u7G_unbRt0DqnbeDtcu1z8qxxmmykXg2IECvM_rq_-FsHnT-HJmu_3RQmSgDKAr4h6SweXnDsK56Pn2Yr8CjK0j7CqDccjG1dca5ujdo=w1200-h900-k-no',
+  'https://lh3.googleusercontent.com/grass-cs/ANxoTn1LANoKBITKcOVyM8q7QQgx8DPSjttWv7_Weo5YJv4yJCrwvAX8e2eI_w8KZnUHs3EDQz83TmPCbLNV7cBvc0BduneCj3IkKcx-OG-dE4b8dq0jSPGTy15wASUC5drPgGLxl2oRwI-_n4Pa=w1200-h900-k-no',
+  'https://lh3.googleusercontent.com/grass-cs/ANxoTn2oFVuqzwtH2HzYf9Q-tFxCBlkABPd6HJhij58WfvAs_ZLrVtsQ3F4h59bd8rt-L5bBUt91293vob7HnZwJNTP-0p3yOm0MkQ8chDgwNRn8HmxmYlBQTz48ITL0zD7rnhe36yie2AHjubg=w1200-h900-k-no',
+  'https://lh3.googleusercontent.com/grass-cs/ANxoTn0jSAI-_LIZXnKuzHSZ694bhb6ePtcLuMmnIqb2j-pwKoC4JUMZmyecoAEfnxVHPdN9TKoYQMt3zmPirS6j7eCNx96fFF90A6c5elLPY6Seg38QXBrfFl95a7c7gF3NibYzjvutKoLU8eZe=w1200-h900-k-no',
+  'https://lh3.googleusercontent.com/gps-cs-s/APNQkAH9DcXHQGy798GrVHGDv51pWZR75Zg-707W3T-VK0PvSzDhip6Fc5H6TDwlUx7iSkjBCR3YYzu_9B7pt3KnSerz-qaN4MyL5zBKosZMIlH_YoAM4xhxKTj3R0IlOq-sm3dK1zk=w1200-h900-k-no',
+  'https://lh3.googleusercontent.com/gps-cs-s/APNQkAFq8bpclwrwkAtNdOnMOqvq3Axq1vQwKEy7qsJyF--87LFKv4Bhq3PROIbfyC4zC-tTst7evevTZbwMVjvBlu_k9aj2wlz7VecZluN9q4FSfuHbnErDcJxeq9PordXQKxMTGjoF=w1200-h900-k-no',
+  'https://lh3.googleusercontent.com/gps-cs-s/APNQkAEiK3uB2djj9srLIWjNfyT38o56QbT67APxAQiJ2LoSXHH0EEdvbgF2XxyvfBXGDdwzjSH2N6-ZBjKEu2OczycVxf0wVgTmRVgErfpuQoyOx15zE6FWSaqPIyFnHLBlFkx2XGaX=w1200-h900-k-no',
+  'https://lh3.googleusercontent.com/gps-cs-s/APNQkAGbhMhujAWybzSuiQNKEverZT2USzKoeonLWGSJMLb_wGRR00bu50xRDUVuRwZfIVpc9O_N1XyNLxN1g_1-fGVUGLl0qxg9sJNol0RqqcHt1k1pUHyRtycvvR-ps5wYYkMvzaSOoQ=w1200-h900-k-no',
+  'https://lh3.googleusercontent.com/gps-cs-s/APNQkAGfAE0RHYosnBLfHkzAwy8TPsje_fNL6ciYDClR9ZRhaP57GhU8NSM6RcqH1ImW0QGcPb4ISIgeSWoY0SNAxPLCHpdKru8CD8Kd-2hbbA9opxJ8u_uCcl-LI-MXEdE6m1bQVPS3=w1200-h900-k-no',
+  'https://lh3.googleusercontent.com/grass-cs/ANxoTn2cmT2DvIMF-ol85Ia_mD02kFQK_HczUWvjt8Rfh-37cH7-17AFUC3VGxgqa0GJYMfNMAFml21w7jpmZ-oN0tW2bGvKa-EP7RTtbI31W07I1XtnERyMcIDgeKsFSnJnzvZPSeH5UGX0n-1k=w1200-h900-k-no',
+  'https://lh3.googleusercontent.com/grass-cs/ANxoTn1LANoKBITKcOVyM8q7QQgx8DPSjttWv7_Weo5YJv4yJCrwvAX8e2eI_w8KZnUHs3EDQz83TmPCbLNV7cBvc0BduneCj3IkKcx-OG-dE4b8dq0jSPGTy15wASUC5drPgGLxl2oRwI-_n4Pa=w1200-h900-k-no',
+  'https://lh3.googleusercontent.com/gps-cs-s/APNQkAH7E46qtSyy-UlodTaZ1zeE1-rH_YzUTSqZipuWZenELVGosFtdc0PotLTETqZ-786hIqUTTJr0YDbTxiTviJC5twue5C_0P-5NPHX3K8lETzEMrK_Fp4l7_G2qYSYWUdJGw_Pl=w1200-h900-k-no',
+  'https://lh3.googleusercontent.com/grass-cs/ANxoTn13s6mXVAgOqr28266c0beSD9WyldFzkkmvp0N_u7G_unbRt0DqnbeDtcu1z8qxxmmykXg2IECvM_rq_-FsHnT-HJmu_3RQmSgDKAr4h6SweXnDsK56Pn2Yr8CjK0j7CqDccjG1dca5ujdo=w1200-h900-k-no',
+  'https://lh3.googleusercontent.com/grass-cs/ANxoTn2oFVuqzwtH2HzYf9Q-tFxCBlkABPd6HJhij58WfvAs_ZLrVtsQ3F4h59bd8rt-L5bBUt91293vob7HnZwJNTP-0p3yOm0MkQ8chDgwNRn8HmxmYlBQTz48ITL0zD7rnhe36yie2AHjubg=w1200-h900-k-no',
+];
+
+// ─── HERO SLIDESHOW ───
+const slides = document.querySelectorAll('.hero-slide');
+const dotsContainer = document.getElementById('heroDots');
+let currentSlide = 0;
+slides.forEach((_, i) => {
+  const dot = document.createElement('div');
+  dot.className = 'hero-dot' + (i === 0 ? ' active' : '');
+  dot.onclick = () => goSlide(i);
+  dotsContainer.appendChild(dot);
+});
+function goSlide(n) {
+  slides[currentSlide].classList.remove('active');
+  dotsContainer.children[currentSlide].classList.remove('active');
+  currentSlide = (n + slides.length) % slides.length;
+  slides[currentSlide].classList.add('active');
+  dotsContainer.children[currentSlide].classList.add('active');
+}
+setInterval(() => goSlide(currentSlide + 1), 5000);
+
+// ─── GALLERY BUILDER ───
+function buildGallery(containerId, count) {
+  const c = document.getElementById(containerId);
+  if (!c) return;
+  c.innerHTML = '';
+  const p = photos.slice(0, count);
+  p.forEach((url, i) => {
+    const item = document.createElement('div');
+    item.className = 'gallery-item';
+    item.innerHTML = `<img src="${url}" alt="Tri State Turf Project ${i+1}" loading="lazy"><div class="overlay"><span>🔍</span></div>`;
+    item.onclick = () => openLightbox(i);
+    c.appendChild(item);
+  });
+}
+buildGallery('homeGallery', 8);
+buildGallery('fullGallery', photos.length);
+
+// ─── LIGHTBOX ───
+let lbIndex = 0;
+function openLightbox(i) {
+  lbIndex = i;
+  document.getElementById('lbImg').src = photos[i];
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(e) {
+  if (!e || e.target === document.getElementById('lightbox') || e.target.classList.contains('lb-close')) {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+function lbNav(dir) {
+  lbIndex = (lbIndex + dir + photos.length) % photos.length;
+  document.getElementById('lbImg').src = photos[lbIndex];
+}
+document.addEventListener('keydown', e => {
+  if (document.getElementById('lightbox').classList.contains('open')) {
+    if (e.key === 'Escape') closeLightbox({target: document.getElementById('lightbox')});
+    if (e.key === 'ArrowLeft') lbNav(-1);
+    if (e.key === 'ArrowRight') lbNav(1);
+  }
+});
+
+// ─── PAGE ROUTER ───
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  const el = document.getElementById('page-' + page);
+  if (el) { el.classList.add('active'); window.scrollTo(0,0); }
+  const link = document.querySelector(`[data-page="${page}"]`);
+  if (link) link.classList.add('active');
+  document.getElementById('navLinks').classList.remove('open');
+  return false;
+}
+
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+</script>
+</body>
+</html>
